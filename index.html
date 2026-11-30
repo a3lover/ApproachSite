@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подход — гайд по силовым тренировкам</title>
+  <meta name="description" content="Техника базовых упражнений, программы на массу и силу, питание и восстановление простым языком.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="#top" aria-label="Подход, на главную">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">Подход</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul class="main-nav__list">
+          <li><a href="#exercises">Упражнения</a></li>
+          <li><a href="#programs">Программы</a></li>
+          <li><a href="#nutrition">Питание</a></li>
+          <li><a href="#gallery">Галерея</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary btn--small site-header__cta" href="#programs">Выбрать программу</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__title" id="hero-title">Сильнее с каждым подходом</h1>
+          <p class="hero__lead">
+            Бесплатный гайд по силовым тренировкам: техника базовых упражнений,
+            готовые программы на массу и силу, понятные цифры по питанию и сну.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#programs">Выбрать программу</a>
+            <a class="btn btn--ghost" href="#exercises">Открыть упражнения</a>
+          </div>
+        </div>
+
+        <figure class="hero__photo">
+          <img src="images/hero.jpg" width="1400" height="933"
+               alt="Атлет с мелом на руках берётся за штангу на резиновом полу зала">
+        </figure>
+
+        <figure class="hero__bar">
+          <div class="barbell" role="img"
+               aria-label="Штанга 140 килограммов: гриф 20 кг и с каждой стороны диски 25, 20 и 15 кг">
+            <span class="barbell__sleeve"></span>
+            <span class="plate plate--15"></span>
+            <span class="plate plate--20"></span>
+            <span class="plate plate--25"></span>
+            <span class="barbell__collar"></span>
+            <span class="barbell__shaft"></span>
+            <span class="barbell__collar"></span>
+            <span class="plate plate--25"></span>
+            <span class="plate plate--20"></span>
+            <span class="plate plate--15"></span>
+            <span class="barbell__sleeve"></span>
+          </div>
+          <figcaption class="hero__bar-caption">
+            <p class="hero__bar-sum">20 кг гриф + 2 × (25 + 20 + 15) = 140 кг</p>
+            <p class="hero__bar-note">Цвет диска на сайте обозначает уровень сложности:</p>
+            <ul class="legend">
+              <li class="legend__item"><span class="level-dot level-dot--1" aria-hidden="true"></span>15 кг — новичок</li>
+              <li class="legend__item"><span class="level-dot level-dot--2" aria-hidden="true"></span>20 кг — средний</li>
+              <li class="legend__item"><span class="level-dot level-dot--3" aria-hidden="true"></span>25 кг — опытный</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <figure class="about__photo">
+          <img src="images/strongman.jpg" width="1000" height="667" loading="lazy"
+               alt="Атлет в красной майке готовится к становой тяге с тяжёлой штангой">
+        </figure>
+
+        <div class="about__text">
+          <h2 class="section-title" id="about-title">Как растут сила и мышцы</h2>
+          <p class="section-lead">
+            Мышцы растут не на тренировке, а после неё. Тренировка даёт сигнал,
+            еда и сон дают материал. Работают три правила.
+          </p>
+
+          <ul class="principles">
+            <li class="principle">
+              <h3 class="principle__title">Прогрессия нагрузки</h3>
+              <p>Каждую неделю делай чуть больше: +2,5 кг на штанге, ещё одно повторение или подход. Без роста нагрузки телу незачем меняться.</p>
+            </li>
+            <li class="principle">
+              <h3 class="principle__title">Достаточный объём</h3>
+              <p>Для роста массы нужно 10–20 рабочих подходов на группу мышц в неделю, в 1–3 повторениях от отказа.</p>
+            </li>
+            <li class="principle">
+              <h3 class="principle__title">Восстановление</h3>
+              <p>Между тренировками одной группы проходит 48–72 часа. Без сна и еды следующий подход будет слабее прошлого.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section exercises" id="exercises" aria-labelledby="exercises-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="exercises-title">Базовые упражнения</h2>
+            <p class="section-lead">Восемь движений, на которых строится любая программа. Выбери группу мышц, чтобы оставить только нужные.</p>
+          </div>
+        </div>
+
+        <fieldset class="filter">
+          <legend class="filter__legend">Группа мышц</legend>
+          <input class="filter__input" type="radio" name="group" id="g-all" checked>
+          <label class="filter__chip" for="g-all">Все</label>
+          <input class="filter__input" type="radio" name="group" id="g-legs">
+          <label class="filter__chip" for="g-legs">Ноги</label>
+          <input class="filter__input" type="radio" name="group" id="g-back">
+          <label class="filter__chip" for="g-back">Спина</label>
+          <input class="filter__input" type="radio" name="group" id="g-chest">
+          <label class="filter__chip" for="g-chest">Грудь</label>
+          <input class="filter__input" type="radio" name="group" id="g-shoulders">
+          <label class="filter__chip" for="g-shoulders">Плечи</label>
+          <input class="filter__input" type="radio" name="group" id="g-arms">
+          <label class="filter__chip" for="g-arms">Руки</label>
+        </fieldset>
+
+        <ul class="exercise-grid">
+          <li class="exercise" data-groups="legs">
+            <article class="exercise__card">
+              <div class="exercise__media">
+                <img class="exercise__img" src="images/squat.jpg" width="800" height="600" loading="lazy"
+                     alt="Атлет приседает со штангой на плечах, сзади страхует партнёр">
+              </div>
+              <div class="exercise__body">
+                <h3 class="exercise__title">Присед со штангой</h3>
+                <p class="exercise__muscles">Квадрицепсы, ягодицы, мышцы кора</p>
+                <p class="exercise__tip">Колени идут по линии носков, спина нейтральна, опускайся до параллели или ниже.</p>
+                <div class="exercise__meta">
+                  <span class="exercise__sets">4 × 5–8</span>
+                  <span class="level"><span class="level-dot level-dot--2" aria-hidden="true"></span>Средний</span>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="exercise" data-groups="back legs">
+            <article class="exercise__card">
+              <div class="exercise__media">
+                <img class="exercise__img" src="images/deadlift.jpg" width="800" height="600" loading="lazy"
+                     alt="Спортсмен в исходном положении становой тяги держит гриф над серединой стопы">
+              </div>
+              <div class="exercise__body">
+                <h3 class="exercise__title">Становая тяга</h3>
+                <p class="exercise__muscles">Разгибатели спины, ягодицы, бицепс бедра</p>
+                <p class="exercise__tip">Гриф над серединой стопы, спина прямая, тяни ногами, а не поясницей.</p>
+                <div class="exercise__meta">
+                  <span class="exercise__sets">3 × 3–5</span>
+                  <span class="level"><span class="level-dot level-dot--3" aria-hidden="true"></span>Опытный</span>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="exercise" data-groups="chest arms">
+            <article class="exercise__card">
+              <div class="exercise__media">
+                <img class="exercise__img" src="images/bench.jpg" width="800" height="600" loading="lazy"
+                     alt="Мужчина выполняет жим штанги лёжа на скамье">
+              </div>
+              <div class="exercise__body">
+                <h3 class="exercise__title">Жим лёжа</h3>
+                <p class="exercise__muscles">Грудь, трицепс, передняя дельта</p>
+                <p class="exercise__tip">Лопатки сведены, гриф опускается на низ груди, ноги упираются в пол.</p>
+                <div class="exercise__meta">
+                  <span class="exercise__sets">4 × 6–8</span>
+                  <span class="level"><span class="level-dot level-dot--1" aria-hidden="true"></span>Новичок</span>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="exercise" data-groups="shoulders arms">
+            <article class="exercise__card">
+              <div class="exercise__media">
+                <img class="exercise__img" src="images/ohp.jpg" width="800" height="600" loading="lazy"
+                     alt="Девушка выжимает штангу над головой в силовой раме">
+              </div>
+              <div class="exercise__body">
+                <h3 class="exercise__title">Жим стоя</h3>
+                <p class="exercise__muscles">Дельты, трицепс, мышцы кора</p>
+                <p class="exercise__tip">Ягодицы и пресс напряжены, гриф идёт по прямой вверх, голова уходит под гриф.</p>
+                <div class="exercise__meta">
+                  <span class="exercise__sets">4 × 6–8</span>
+                  <span class="level"><span class="level-dot level-dot--2" aria-hidden="true"></span>Средний</span>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="exercise" data-groups="back arms">
+            <article class="exercise__card">
+              <div class="exercise__media">
+                <img class="exercise__img" src="images/pullup.jpg" width="800" height="600" loading="lazy"
+                     alt="Мужчина подтягивается на перекладине, вид со спины">
+              </div>
+              <div class="exercise__body">
+                <h3 class="exercise__title">Подтягивания</h3>
+                <p class="exercise__muscles">Широчайшие, бицепс, задняя дельта</p>
+                <p class="exercise__tip">Начинай движение лопатками и тянись грудью к перекладине без рывков.</p>
+                <div class="exercise__meta">
+                  <span class="exercise__sets">4 × 6–10</span>
+                  <span class="level"><span class="level-dot level-dot--2" aria-hidden="true"></span>Средний</span>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="exercise" data-groups="back">
+            <article class="exercise__card">
+              <div class="exercise__media">
+                <img class="exercise__img" src="images/row.jpg" width="800" height="600" loading="lazy"
+                     alt="Девушка в наклоне держит конец грифа, закреплённого другим концом в углу">
+              </div>
+              <div class="exercise__body">
+                <h3 class="exercise__title">Тяга Т-грифа</h3>
+                <p class="exercise__muscles">Широчайшие, ромбовидные, трапеции</p>
+                <p class="exercise__tip">Корпус под 45°, тяни гриф к низу живота, уводя локти назад.</p>
+                <div class="exercise__meta">
+                  <span class="exercise__sets">4 × 8–10</span>
+                  <span class="level"><span class="level-dot level-dot--2" aria-hidden="true"></span>Средний</span>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="exercise" data-groups="chest arms">
+            <article class="exercise__card">
+              <div class="exercise__media">
+                <img class="exercise__img" src="images/dips.jpg" width="800" height="600" loading="lazy"
+                     alt="Мужчина в чёрной майке отжимается на брусьях">
+              </div>
+              <div class="exercise__body">
+                <h3 class="exercise__title">Отжимания на брусьях</h3>
+                <p class="exercise__muscles">Низ груди, трицепс</p>
+                <p class="exercise__tip">Небольшой наклон вперёд, опускайся до угла 90° в локтях.</p>
+                <div class="exercise__meta">
+                  <span class="exercise__sets">3 × 8–12</span>
+                  <span class="level"><span class="level-dot level-dot--1" aria-hidden="true"></span>Новичок</span>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="exercise" data-groups="arms">
+            <article class="exercise__card">
+              <div class="exercise__media">
+                <img class="exercise__img" src="images/curl.jpg" width="800" height="600" loading="lazy"
+                     alt="Мужчина сгибает руку с гантелью на бицепс">
+              </div>
+              <div class="exercise__body">
+                <h3 class="exercise__title">Подъём гантелей на бицепс</h3>
+                <p class="exercise__muscles">Бицепс, плечевая мышца</p>
+                <p class="exercise__tip">Локти прижаты к корпусу, без раскачки, вес опускай медленно.</p>
+                <div class="exercise__meta">
+                  <span class="exercise__sets">3 × 10–12</span>
+                  <span class="level"><span class="level-dot level-dot--1" aria-hidden="true"></span>Новичок</span>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section programs" id="programs" aria-labelledby="programs-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="programs-title">Программы тренировок</h2>
+            <p class="section-lead">Выбери программу по своему опыту: внутри расписание недели и то, как будет расти нагрузка.</p>
+          </div>
+        </div>
+
+        <div class="program-switch">
+          <input class="program-switch__input" type="radio" name="program" id="p-1" checked>
+          <input class="program-switch__input" type="radio" name="program" id="p-2">
+          <input class="program-switch__input" type="radio" name="program" id="p-3">
+
+          <div class="program-tabs">
+            <label class="program-tab program-tab--1" for="p-1">
+              <span class="program-tab__level"><span class="level-dot level-dot--1" aria-hidden="true"></span>Новичок</span>
+              <span class="program-tab__name">Первые 12 недель</span>
+              <span class="program-tab__meta">3 тренировки в неделю, всё тело</span>
+            </label>
+            <label class="program-tab program-tab--2" for="p-2">
+              <span class="program-tab__level"><span class="level-dot level-dot--2" aria-hidden="true"></span>Средний</span>
+              <span class="program-tab__name">Верх и низ на массу</span>
+              <span class="program-tab__meta">4 тренировки в неделю, сплит</span>
+            </label>
+            <label class="program-tab program-tab--3" for="p-3">
+              <span class="program-tab__level"><span class="level-dot level-dot--3" aria-hidden="true"></span>Опытный</span>
+              <span class="program-tab__name">Цикл на силу</span>
+              <span class="program-tab__meta">4 тренировки в неделю, блоки по 4 недели</span>
+            </label>
+          </div>
+
+          <div class="program-panels">
+            <article class="program-panel program-panel--1" aria-labelledby="pp-1-title">
+              <img class="program-panel__img" src="images/coach.jpg" width="1000" height="563" loading="lazy"
+                   alt="Тренер страхует девушку, которая поднимает штангу с пола">
+              <div class="program-panel__info">
+                <h3 class="program-panel__title" id="pp-1-title">Первые 12 недель</h3>
+                <p class="program-panel__text">Тренировки на всё тело вокруг трёх базовых движений. Каждую тренировку добавляй 2,5 кг, пока техника держится. Когда вес встал на две тренировки подряд, переходи на сплит.</p>
+                <dl class="program-facts">
+                  <div class="program-facts__item"><dt>Тренировок</dt><dd>3 в неделю</dd></div>
+                  <div class="program-facts__item"><dt>Длительность</dt><dd>45–60 мин</dd></div>
+                  <div class="program-facts__item"><dt>Повторения</dt><dd>5–8</dd></div>
+                  <div class="program-facts__item"><dt>Срок</dt><dd>12 недель</dd></div>
+                </dl>
+              </div>
+
+              <div class="program-panel__chart">
+                <h4 class="chart-title">Пример: вес в приседе, кг</h4>
+                <ol class="chart chart--progress">
+                  <li class="chart__bar"><span class="chart__value">40</span><span class="chart__label">1</span></li>
+                  <li class="chart__bar"><span class="chart__value">47</span><span class="chart__label">2</span></li>
+                  <li class="chart__bar"><span class="chart__value">55</span><span class="chart__label">3</span></li>
+                  <li class="chart__bar"><span class="chart__value">62</span><span class="chart__label">4</span></li>
+                  <li class="chart__bar"><span class="chart__value">68</span><span class="chart__label">5</span></li>
+                  <li class="chart__bar"><span class="chart__value">73</span><span class="chart__label">6</span></li>
+                  <li class="chart__bar"><span class="chart__value">78</span><span class="chart__label">7</span></li>
+                  <li class="chart__bar"><span class="chart__value">82</span><span class="chart__label">8</span></li>
+                  <li class="chart__bar"><span class="chart__value">86</span><span class="chart__label">9</span></li>
+                  <li class="chart__bar"><span class="chart__value">89</span><span class="chart__label">10</span></li>
+                  <li class="chart__bar"><span class="chart__value">92</span><span class="chart__label">11</span></li>
+                  <li class="chart__bar"><span class="chart__value">95</span><span class="chart__label">12</span></li>
+                </ol>
+                <p class="chart-note">Номер недели под столбцом. Рост замедляется — это нормально.</p>
+              </div>
+
+              <div class="program-panel__week">
+                <h4 class="chart-title">Неделя тренировок</h4>
+                <ol class="week-grid">
+                  <li class="day day--train"><span class="day__name">Пн</span><span class="day__type">Всё тело А</span><span class="day__list">Присед 3 × 5<br>Жим лёжа 3 × 5<br>Тяга в наклоне 3 × 8</span></li>
+                  <li class="day day--rest"><span class="day__name">Вт</span><span class="day__type">Отдых</span></li>
+                  <li class="day day--train"><span class="day__name">Ср</span><span class="day__type">Всё тело Б</span><span class="day__list">Присед 3 × 5<br>Жим стоя 3 × 5<br>Становая 1 × 5</span></li>
+                  <li class="day day--rest"><span class="day__name">Чт</span><span class="day__type">Отдых</span></li>
+                  <li class="day day--train"><span class="day__name">Пт</span><span class="day__type">Всё тело А</span><span class="day__list">Как в понедельник, на 2,5 кг тяжелее</span></li>
+                  <li class="day day--rest"><span class="day__name">Сб</span><span class="day__type">Отдых</span></li>
+                  <li class="day day--rest"><span class="day__name">Вс</span><span class="day__type">Отдых</span></li>
+                </ol>
+              </div>
+            </article>
+
+            <article class="program-panel program-panel--2" aria-labelledby="pp-2-title">
+              <img class="program-panel__img" src="images/program-mass.jpg" width="1000" height="750" loading="lazy"
+                   alt="Атлет снимает гантели со стойки в зале">
+              <div class="program-panel__info">
+                <h3 class="program-panel__title" id="pp-2-title">Верх и низ на массу</h3>
+                <p class="program-panel__text">Сплит на четыре дня: каждая группа мышц работает дважды в неделю, повторений больше, чем в силовых программах. Вес растёт, когда ты делаешь верх диапазона во всех подходах.</p>
+                <dl class="program-facts">
+                  <div class="program-facts__item"><dt>Тренировок</dt><dd>4 в неделю</dd></div>
+                  <div class="program-facts__item"><dt>Длительность</dt><dd>60–75 мин</dd></div>
+                  <div class="program-facts__item"><dt>Повторения</dt><dd>8–12</dd></div>
+                  <div class="program-facts__item"><dt>Срок</dt><dd>8–16 недель</dd></div>
+                </dl>
+              </div>
+
+              <div class="program-panel__chart">
+                <h4 class="chart-title">Рабочих подходов в неделю</h4>
+                <ul class="volume">
+                  <li class="volume__row"><span class="volume__name">Спина</span><span class="volume__track"><span class="volume__fill"></span></span><span class="volume__value">16</span></li>
+                  <li class="volume__row"><span class="volume__name">Грудь</span><span class="volume__track"><span class="volume__fill"></span></span><span class="volume__value">14</span></li>
+                  <li class="volume__row"><span class="volume__name">Ноги</span><span class="volume__track"><span class="volume__fill"></span></span><span class="volume__value">14</span></li>
+                  <li class="volume__row"><span class="volume__name">Плечи</span><span class="volume__track"><span class="volume__fill"></span></span><span class="volume__value">12</span></li>
+                  <li class="volume__row"><span class="volume__name">Руки</span><span class="volume__track"><span class="volume__fill"></span></span><span class="volume__value">10</span></li>
+                </ul>
+                <p class="chart-note">Шкала до 20 подходов. Для роста массы хватает 10–20 на группу.</p>
+              </div>
+
+              <div class="program-panel__week">
+                <h4 class="chart-title">Неделя тренировок</h4>
+                <ol class="week-grid">
+                  <li class="day day--train"><span class="day__name">Пн</span><span class="day__type">Верх</span><span class="day__list">Жим лёжа 4 × 6–8<br>Тяга в наклоне 4 × 8–10<br>Жим стоя 3 × 8–10<br>Бицепс 3 × 10–12</span></li>
+                  <li class="day day--train"><span class="day__name">Вт</span><span class="day__type">Низ</span><span class="day__list">Присед 4 × 6–8<br>Румынская тяга 3 × 8–10<br>Выпады 3 × 10</span></li>
+                  <li class="day day--rest"><span class="day__name">Ср</span><span class="day__type">Отдых</span></li>
+                  <li class="day day--train"><span class="day__name">Чт</span><span class="day__type">Верх</span><span class="day__list">Подтягивания 4 × 8<br>Брусья 3 × 10<br>Тяга гантели 3 × 10</span></li>
+                  <li class="day day--train"><span class="day__name">Пт</span><span class="day__type">Низ</span><span class="day__list">Становая 3 × 5<br>Жим ногами 3 × 12<br>Икры 4 × 15</span></li>
+                  <li class="day day--rest"><span class="day__name">Сб</span><span class="day__type">Отдых</span></li>
+                  <li class="day day--rest"><span class="day__name">Вс</span><span class="day__type">Отдых</span></li>
+                </ol>
+              </div>
+            </article>
+
+            <article class="program-panel program-panel--3" aria-labelledby="pp-3-title">
+              <img class="program-panel__img" src="images/program-strength.jpg" width="1000" height="750" loading="lazy"
+                   alt="Атлет в тёмном зале готовится к тяге штанги">
+              <div class="program-panel__info">
+                <h3 class="program-panel__title" id="pp-3-title">Цикл на силу</h3>
+                <p class="program-panel__text">Четырёхнедельные блоки: процент от максимума растёт три недели, а четвёртая лёгкая, чтобы суставы и нервная система успевали восстановиться.</p>
+                <dl class="program-facts">
+                  <div class="program-facts__item"><dt>Тренировок</dt><dd>4 в неделю</dd></div>
+                  <div class="program-facts__item"><dt>Длительность</dt><dd>75–90 мин</dd></div>
+                  <div class="program-facts__item"><dt>Нагрузка</dt><dd>60–90% от 1ПМ</dd></div>
+                  <div class="program-facts__item"><dt>Блок</dt><dd>4 недели</dd></div>
+                </dl>
+              </div>
+
+              <div class="program-panel__chart">
+                <h4 class="chart-title">Нагрузка по неделям блока</h4>
+                <ol class="chart chart--wave">
+                  <li class="chart__bar"><span class="chart__value">75%</span><span class="chart__label">5 × 5</span></li>
+                  <li class="chart__bar"><span class="chart__value">85%</span><span class="chart__label">4 × 3</span></li>
+                  <li class="chart__bar"><span class="chart__value">90%</span><span class="chart__label">3 × 2</span></li>
+                  <li class="chart__bar"><span class="chart__value">60%</span><span class="chart__label">3 × 5</span></li>
+                </ol>
+                <p class="chart-note">Процент от одноповторного максимума и схема подходов на каждой неделе.</p>
+              </div>
+
+              <div class="program-panel__week">
+                <h4 class="chart-title">Неделя тренировок</h4>
+                <ol class="week-grid">
+                  <li class="day day--train"><span class="day__name">Пн</span><span class="day__type">Присед</span><span class="day__list">Присед по схеме блока<br>Выпады 3 × 8<br>Пресс 3 × 12</span></li>
+                  <li class="day day--train"><span class="day__name">Вт</span><span class="day__type">Жим лёжа</span><span class="day__list">Жим по схеме блока<br>Жим узким хватом 3 × 8<br>Тяга гантели 3 × 10</span></li>
+                  <li class="day day--rest"><span class="day__name">Ср</span><span class="day__type">Отдых</span></li>
+                  <li class="day day--train"><span class="day__name">Чт</span><span class="day__type">Становая</span><span class="day__list">Тяга по схеме блока<br>Румынская тяга 3 × 6<br>Гиперэкстензия 3 × 12</span></li>
+                  <li class="day day--train"><span class="day__name">Пт</span><span class="day__type">Жим стоя</span><span class="day__list">Жим по схеме блока<br>Подтягивания 4 × 6<br>Брусья 3 × 8</span></li>
+                  <li class="day day--rest"><span class="day__name">Сб</span><span class="day__type">Отдых</span></li>
+                  <li class="day day--rest"><span class="day__name">Вс</span><span class="day__type">Отдых</span></li>
+                </ol>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section nutrition" id="nutrition" aria-labelledby="nutrition-title">
+      <div class="container nutrition__grid">
+        <div class="nutrition__head">
+          <h2 class="section-title" id="nutrition-title">Питание и сон для набора массы</h2>
+          <p class="section-lead">Без профицита калорий мышцы не растут, как бы тяжело ты ни тренировался. Вот цифры, от которых стоит отталкиваться.</p>
+        </div>
+
+        <div class="nutrition__slider" role="region" aria-label="Примеры блюд для набора массы">
+          <ul class="slider__track">
+            <li class="slide">
+              <img src="images/food-1.jpg" width="900" height="1200" alt="Деревянная миска с рисом, курицей и овощным салатом">
+              <p class="slide__caption">Рис, курица и овощи: около 40 г белка</p>
+            </li>
+            <li class="slide">
+              <img src="images/food-2.jpg" width="900" height="1200" alt="Яичница из двух яиц на чёрной тарелке">
+              <p class="slide__caption">Яйца на завтрак: 6 г белка в каждом</p>
+            </li>
+            <li class="slide">
+              <img src="images/food-3.jpg" width="900" height="1200" alt="Стейк лосося со шпинатом на тёмной тарелке">
+              <p class="slide__caption">Лосось с зеленью: около 35 г белка</p>
+            </li>
+            <li class="slide">
+              <img src="images/food-4.jpg" width="900" height="1200" alt="Три контейнера с рисом, кукурузой, овощами и маслинами">
+              <p class="slide__caption">Еда в контейнерах на пару дней вперёд</p>
+            </li>
+            <li class="slide">
+              <img src="images/food-5.jpg" width="900" height="1200" alt="Две миски овсянки с ягодами и орехами">
+              <p class="slide__caption">Овсянка с ягодами за 2 часа до тренировки</p>
+            </li>
+            <li class="slide" aria-hidden="true">
+              <img src="images/food-1.jpg" width="900" height="1200" alt="">
+              <p class="slide__caption">Рис, курица и овощи: около 40 г белка</p>
+            </li>
+          </ul>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt class="fact__label">Калории</dt>
+            <dd class="fact__value">+300–500 ккал</dd>
+            <dd class="fact__text">к твоей норме в день. Так масса растёт без лишнего жира.</dd>
+          </div>
+          <div class="fact">
+            <dt class="fact__label">Белок</dt>
+            <dd class="fact__value">1,6–2,2 г</dd>
+            <dd class="fact__text">на килограмм веса в день, раздели на 3–5 приёмов пищи.</dd>
+          </div>
+          <div class="fact">
+            <dt class="fact__label">Сон</dt>
+            <dd class="fact__value">7–9 часов</dd>
+            <dd class="fact__text">каждую ночь. Во сне выделяется большая часть гормона роста.</dd>
+          </div>
+          <div class="fact">
+            <dt class="fact__label">Темп</dt>
+            <dd class="fact__value">0,25–0,5%</dd>
+            <dd class="fact__text">от массы тела в неделю. Быстрее обычно значит больше жира.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="gallery-title">Железо крупным планом</h2>
+            <p class="section-lead">Инвентарь, с которым ты будешь работать в любом зале.</p>
+          </div>
+        </div>
+
+        <div class="gallery__grid">
+          <figure class="gallery__item gallery__item--gym">
+            <img src="images/gym.jpg" width="1200" height="800" loading="lazy"
+                 alt="Просторный тренажёрный зал с силовыми рамами и тренажёрами">
+          </figure>
+          <figure class="gallery__item gallery__item--plates">
+            <img src="images/plates.jpg" width="1000" height="667" loading="lazy"
+                 alt="Цветные соревновательные диски: синие, жёлтые и зелёные">
+          </figure>
+          <figure class="gallery__item gallery__item--barbell">
+            <img src="images/barbell.jpg" width="1000" height="667" loading="lazy"
+                 alt="Чёрно-белое фото грифа с дисками на полу зала">
+          </figure>
+          <figure class="gallery__item gallery__item--dumbbells">
+            <img src="images/dumbbells.jpg" width="1000" height="667" loading="lazy"
+                 alt="Ряд чёрно-красных гирь на полу">
+          </figure>
+          <figure class="gallery__item gallery__item--lifter">
+            <img src="images/lifter.jpg" width="1000" height="776" loading="lazy"
+                 alt="Спортсмен в атлетическом поясе стоит с поднятой штангой на соревнованиях">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="reviews-title">Результаты читателей</h2>
+            <p class="section-lead">Те, кто занимался по программам гайда, делятся цифрами.</p>
+          </div>
+        </div>
+
+        <ul class="review-list">
+          <li class="review">
+            <figure class="review__inner">
+              <p class="review__result">Присед: 60 → 110 кг за 8 месяцев</p>
+              <blockquote class="review__quote">
+                <p>Пришёл в зал, не зная, что такое рабочий подход. Делал «Первые 12 недель» без пропусков и впервые увидел, как растут цифры в дневнике.</p>
+              </blockquote>
+              <figcaption class="review__author">Артём, 24 года</figcaption>
+            </figure>
+          </li>
+          <li class="review review--featured">
+            <figure class="review__inner">
+              <p class="review__result">Вес: +6 кг за полгода</p>
+              <blockquote class="review__quote">
+                <p>Всегда была худой и боялась «перекачаться». Посчитала белок по таблице, перешла на сплит верх-низ и стала спать по восемь часов. Через полгода одежда наконец сидит как надо, а подтягиваюсь я уже восемь раз.</p>
+              </blockquote>
+              <figcaption class="review__author">Марина, 29 лет</figcaption>
+            </figure>
+          </li>
+          <li class="review">
+            <figure class="review__inner">
+              <p class="review__result">Становая: 180 → 215 кг за 3 блока</p>
+              <blockquote class="review__quote">
+                <p>Тренируюсь шесть лет и упёрся в плато. Циклы с разгрузочной неделей сдвинули тягу, а спина перестала болеть после тяжёлых дней.</p>
+              </blockquote>
+              <figcaption class="review__author">Игорь, 35 лет</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__about">
+        <a class="logo logo--light" href="#top" aria-label="Подход, наверх страницы">
+          <span class="logo__mark" aria-hidden="true"></span>
+          <span class="logo__text">Подход</span>
+        </a>
+        <p>Бесплатный гайд по силовым тренировкам. Не заменяет консультацию врача: при травмах и болях сначала покажись специалисту.</p>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Разделы сайта">
+        <h2 class="site-footer__title">Разделы</h2>
+        <ul class="site-footer__links">
+          <li><a href="#exercises">Упражнения</a></li>
+          <li><a href="#programs">Программы</a></li>
+          <li><a href="#nutrition">Питание</a></li>
+          <li><a href="#gallery">Галерея</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Мы в соцсетях</h2>
+        <ul class="socials">
+          <li><a class="socials__link" href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a class="socials__link" href="https://vk.com/" target="_blank" rel="noopener">ВКонтакте</a></li>
+          <li><a class="socials__link" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container site-footer__bottom">
+      <p>© 2026 Подход</p>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+</body>
+</html>

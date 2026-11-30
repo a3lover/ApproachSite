@@ -1,0 +1,1611 @@
+:root {
+  --chalk: #edeeea;
+  --paper: #f8f8f6;
+  --iron: #1d2733;
+  --iron-2: #263345;
+  --steel: #55606d;
+  --steel-light: #a9b3bf;
+  --line: #d3d6d8;
+  --plate-15: #f2b705;
+  --plate-20: #1f5fbf;
+  --plate-25: #d62828;
+  --plate-25-dark: #b01e1e;
+  --focus: var(--plate-25);
+  --font-display: "Dela Gothic One", "Arial Black", sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --container: 1200px;
+  --gutter: 16px;
+  --section-space: 64px;
+  --radius-card: 10px;
+  --radius-photo: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--iron);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "tnum";
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+section[id] {
+  scroll-margin-top: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--iron);
+  color: var(--chalk);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Flexbox текст внутри кнопки выровнен по центру по горизонтали и вертикали */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--plate-25);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--plate-25-dark);
+}
+
+.btn--ghost {
+  border-color: var(--iron);
+  color: var(--iron);
+}
+
+.btn--ghost:hover {
+  background: var(--iron);
+  color: var(--chalk);
+}
+
+.btn--small {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 0.9375rem;
+}
+
+/* Flexbox заголовок секции и текст под ним */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 40px;
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.875rem, 4.2vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  max-width: 20ch;
+}
+
+.section-lead {
+  margin-top: 14px;
+  max-width: 56ch;
+  color: var(--steel);
+  font-size: 1.0625rem;
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--steel);
+}
+
+.level--on-dark {
+  color: var(--steel-light);
+}
+
+.level-dot {
+  --c: var(--steel);
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle, var(--iron) 0 22%, var(--c) 24%);
+  box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / 0.18);
+}
+
+.level-dot--1 { --c: var(--plate-15); }
+.level-dot--2 { --c: var(--plate-20); }
+.level-dot--3 { --c: var(--plate-25); }
+
+.site-header {
+  background: rgb(237 238 234 / 0.94);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Flexbox шапка сайта */
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 32px;
+  padding-block: 14px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo__mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--chalk) 0 16%, var(--iron) 17% 30%, var(--plate-25) 31%);
+}
+
+.logo__text {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.logo--light .logo__mark {
+  background: radial-gradient(circle, var(--iron) 0 16%, var(--chalk) 17% 30%, var(--plate-25) 31%);
+}
+
+.main-nav {
+  order: 3;
+  flex-basis: 100%;
+}
+
+/* Flexbox пункты меню в одну строку с переносом на узких экранах */
+.main-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  list-style: none;
+}
+
+.main-nav__list a {
+  display: inline-block;
+  padding-block: 6px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.main-nav__list a:hover {
+  color: var(--plate-25);
+  text-decoration-line: underline;
+}
+
+.site-header__cta {
+  display: none;
+}
+
+.hero {
+  padding-block: 40px 56px;
+}
+
+/* Grid главный экран  */
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "text"
+    "photo"
+    "bar";
+  gap: 32px;
+}
+
+/* Flexbox заголовок, описание и кнопки расположены вертикальной колонкой */
+.hero__text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 9vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  max-width: 11ch;
+}
+
+.hero__lead {
+  max-width: 44ch;
+  font-size: 1.125rem;
+  color: var(--steel);
+}
+
+/* Flexbox кнопки стоят в ряд, на узком экране переносятся */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.hero__photo {
+  grid-area: photo;
+}
+
+.hero__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+}
+
+.hero__bar {
+  grid-area: bar;
+  padding-top: 8px;
+}
+
+/* Flexbox штанга */
+.barbell {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  overflow: clip;
+  height: clamp(96px, 15vw, 190px);
+}
+
+.barbell__sleeve {
+  flex: 0 0 clamp(14px, 3.5vw, 52px);
+  height: 13%;
+  background: linear-gradient(180deg, #d1d6db, #8c959f 62%, #b8bec5);
+  border-radius: 3px;
+}
+
+.barbell__collar {
+  flex: 0 0 clamp(6px, 1vw, 12px);
+  height: 24%;
+  background: linear-gradient(180deg, #c3c9cf, #7a838d);
+  border-radius: 2px;
+}
+
+.barbell__shaft {
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 7%;
+  min-height: 6px;
+
+  background:
+    linear-gradient(90deg, transparent 42%, #b3bac1 42% 58%, transparent 58%),
+    repeating-linear-gradient(90deg, #98a0a9 0 2px, #c0c6cc 2px 4px);
+  border-radius: 2px;
+}
+
+.plate {
+  --c: var(--iron);
+  height: 100%;
+  margin-inline: 1px;
+  border-radius: 5px;
+
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.28), transparent 30%, transparent 68%, rgb(0 0 0 / 0.32)),
+    var(--c);
+}
+
+.plate--25 { --c: var(--plate-25); flex: 0 0 clamp(14px, 2.6vw, 34px); }
+.plate--20 { --c: var(--plate-20); flex: 0 0 clamp(12px, 2.1vw, 28px); }
+.plate--15 { --c: var(--plate-15); flex: 0 0 clamp(9px, 1.6vw, 22px); }
+
+/* Flexbox подпись под штангой и легенда цветов с переносом строк */
+.hero__bar-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.hero__bar-sum {
+  flex-basis: 100%;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.hero__bar-note {
+  color: var(--steel);
+  font-size: 0.9375rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.legend__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.about {
+  border-top: 1px solid var(--line);
+}
+
+/* Grid блок «Как растут сила и мышцы» */
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.about__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+}
+
+/* Flexbox список принципов вертикальной колонкой */
+.principles {
+  list-style: none;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.principle {
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.principle__title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.principle p {
+  max-width: 60ch;
+  color: var(--steel);
+}
+
+.exercises {
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+}
+
+/* Flexbox кнопки фильтра стоят в ряд и переносятся на новую строку */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filter__legend {
+  float: left;
+  margin-right: 8px;
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--steel);
+}
+
+.filter__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--chalk);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter__chip:hover {
+  border-color: var(--iron);
+}
+
+.filter__input:checked + .filter__chip {
+  background: var(--iron);
+  border-color: var(--iron);
+  color: var(--chalk);
+}
+
+.filter__input:focus-visible + .filter__chip {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.exercises:has(#g-legs:checked) .exercise:not([data-groups~="legs"]),
+.exercises:has(#g-back:checked) .exercise:not([data-groups~="back"]),
+.exercises:has(#g-chest:checked) .exercise:not([data-groups~="chest"]),
+.exercises:has(#g-shoulders:checked) .exercise:not([data-groups~="shoulders"]),
+.exercises:has(#g-arms:checked) .exercise:not([data-groups~="arms"]) {
+  display: none;
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.exercise {
+  transition: opacity 0.35s ease, transform 0.35s ease, display 0.35s allow-discrete;
+}
+
+@starting-style {
+  .exercise {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Grid сетка карточек упражнений */
+.exercise-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* Flexbox карточка упражнения вертикальная колонка из фото и текста */
+.exercise__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.exercise__media {
+  overflow: hidden;
+}
+
+.exercise__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Flexbox: текстовая часть карточки растягивается */
+.exercise__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.exercise__title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.exercise__muscles {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--steel);
+}
+
+.exercise__tip {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* Flexbox подходы слева, уровень сложности справа */
+.exercise__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.exercise__sets {
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.programs {
+  background: var(--iron);
+  color: var(--chalk);
+  --focus: var(--plate-15);
+}
+
+.programs .section-lead {
+  color: var(--steel-light);
+}
+
+.program-switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Grid вкладки программ */
+.program-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.program-tab--1 { --c: var(--plate-15); }
+.program-tab--2 { --c: var(--plate-20); }
+.program-tab--3 { --c: var(--plate-25); }
+
+/* Flexbox: содержимое вкладки уровень, название и описание вертикальной колонкой */
+.program-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px 16px 26px;
+  border: 1.5px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.program-tab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 5px;
+  border-radius: 0 4px 4px 0;
+  background: var(--c);
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+
+.program-tab__level {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--steel-light);
+}
+
+.program-tab__name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.15;
+}
+
+.program-tab__meta {
+  font-size: 0.9375rem;
+  color: var(--steel-light);
+}
+
+#p-1:checked ~ .program-tabs .program-tab--1,
+#p-2:checked ~ .program-tabs .program-tab--2,
+#p-3:checked ~ .program-tabs .program-tab--3 {
+  background: var(--iron-2);
+  border-color: var(--c);
+}
+
+#p-1:checked ~ .program-tabs .program-tab--1::before,
+#p-2:checked ~ .program-tabs .program-tab--2::before,
+#p-3:checked ~ .program-tabs .program-tab--3::before {
+  opacity: 1;
+}
+
+#p-1:focus-visible ~ .program-tabs .program-tab--1,
+#p-2:focus-visible ~ .program-tabs .program-tab--2,
+#p-3:focus-visible ~ .program-tabs .program-tab--3 {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Grid все три карточки программ лежат в одной ячейке сетки друг на друге,
+   видна только выбранная */
+.program-panels {
+  display: grid;
+}
+
+.program-panel--1 { --c: var(--plate-15); }
+.program-panel--2 { --c: var(--plate-20); }
+.program-panel--3 { --c: var(--plate-25); }
+
+/* Grid карточка программы с именованными областями */
+.program-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "img"
+    "info"
+    "chart"
+    "week";
+  gap: 24px;
+  align-content: start;
+  padding: 18px;
+  background: var(--iron-2);
+  border-top: 6px solid var(--c);
+  border-radius: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+}
+
+#p-1:checked ~ .program-panels .program-panel--1,
+#p-2:checked ~ .program-panels .program-panel--2,
+#p-3:checked ~ .program-panels .program-panel--3 {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.program-panel__img {
+  grid-area: img;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+}
+
+/* Flexbox название, описание и таблица фактов вертикальной колонкой */
+.program-panel__info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.program-panel__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.program-panel__text {
+  max-width: 58ch;
+  color: #d6dbe1;
+}
+
+/* Grid таблица фактов о программе. 2 колонки на мобильных, 4 на десктопе */
+.program-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.program-facts__item {
+  padding: 12px 14px;
+  background: var(--iron-2);
+}
+
+.program-facts dt {
+  font-size: 0.8125rem;
+  color: var(--steel-light);
+}
+
+.program-facts dd {
+  font-weight: 600;
+}
+
+/* Flexbox заголовок графика, сам график и пояснение вертикальной колонкой */
+.program-panel__chart {
+  grid-area: chart;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: rgb(0 0 0 / 0.2);
+  border-radius: var(--radius-card);
+}
+
+.chart-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.chart-note {
+  font-size: 0.875rem;
+  color: var(--steel-light);
+}
+
+/* Flexbox столбчатый график */
+.chart {
+  list-style: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 160px;
+}
+
+/* Flexbox внутри столбца значение, сам столбец и подпись идут сверху вниз */
+.chart__bar {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart__bar::before {
+  content: "";
+  order: 1;
+  width: 100%;
+  height: calc(var(--v) * 1.05px);
+  background: var(--c);
+  border-radius: 4px 4px 0 0;
+}
+
+.chart__value {
+  order: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.chart__label {
+  order: 2;
+  font-size: 0.6875rem;
+  color: var(--steel-light);
+}
+
+.chart--progress .chart__bar:nth-child(1)  { --v: 40; }
+.chart--progress .chart__bar:nth-child(2)  { --v: 47; }
+.chart--progress .chart__bar:nth-child(3)  { --v: 55; }
+.chart--progress .chart__bar:nth-child(4)  { --v: 62; }
+.chart--progress .chart__bar:nth-child(5)  { --v: 68; }
+.chart--progress .chart__bar:nth-child(6)  { --v: 73; }
+.chart--progress .chart__bar:nth-child(7)  { --v: 78; }
+.chart--progress .chart__bar:nth-child(8)  { --v: 82; }
+.chart--progress .chart__bar:nth-child(9)  { --v: 86; }
+.chart--progress .chart__bar:nth-child(10) { --v: 89; }
+.chart--progress .chart__bar:nth-child(11) { --v: 92; }
+.chart--progress .chart__bar:nth-child(12) { --v: 95; }
+
+.chart--wave {
+  gap: 14px;
+}
+
+.chart--wave .chart__value,
+.chart--wave .chart__label {
+  font-size: 0.875rem;
+}
+
+.chart--wave .chart__bar:nth-child(1) { --v: 75; }
+.chart--wave .chart__bar:nth-child(2) { --v: 85; }
+.chart--wave .chart__bar:nth-child(3) { --v: 90; }
+.chart--wave .chart__bar:nth-child(4) { --v: 60; }
+
+.chart--wave .chart__bar:nth-child(4)::before {
+  opacity: 0.45;
+}
+
+/* Flexbox строки графика подходов вертикальной колонкой */
+.volume {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Grid строка графика из трёх колонок название, полоса, число */
+.volume__row {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr) 1.75rem;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9375rem;
+}
+
+.volume__track {
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.06) 0 50%, rgb(255 255 255 / 0.16) 50% 100%);
+}
+
+.volume__fill {
+  display: block;
+  width: calc(var(--v) * 5%);
+  height: 100%;
+  background: var(--c);
+  border-radius: 999px;
+}
+
+.volume__row:nth-child(1) { --v: 16; }
+.volume__row:nth-child(2) { --v: 14; }
+.volume__row:nth-child(3) { --v: 14; }
+.volume__row:nth-child(4) { --v: 12; }
+.volume__row:nth-child(5) { --v: 10; }
+
+.volume__value {
+  font-weight: 700;
+  text-align: right;
+}
+
+.program-panel__week {
+  grid-area: week;
+}
+
+/* Grid расписание недели */
+.week-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+}
+
+/* Grid карточка дня */
+.day {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-areas:
+    "name type"
+    "name list";
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+.day__name {
+  grid-area: name;
+  font-weight: 700;
+}
+
+.day__type {
+  grid-area: type;
+  font-weight: 600;
+}
+
+.day__list {
+  grid-area: list;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #d6dbe1;
+}
+
+.day--train {
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 4px 0 0 var(--c);
+}
+
+.day--rest {
+  padding-block: 8px;
+  border: 1px dashed rgb(255 255 255 / 0.2);
+  color: var(--steel-light);
+}
+
+/* Grid блок «Питание» с именованными областями:
+   head — заголовок, photo — слайдер, facts — цифры. */
+.nutrition__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "photo"
+    "facts";
+  gap: 32px;
+}
+
+.nutrition__head   { grid-area: head; }
+.nutrition__slider { grid-area: photo; }
+.facts             { grid-area: facts; }
+
+.nutrition__slider {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: var(--radius-photo);
+}
+
+/* Flexbox лента слайдера */
+.slider__track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  list-style: none;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide__caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: fit-content;
+  padding: 8px 12px;
+  background: rgb(29 39 51 / 0.85);
+  color: var(--chalk);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Grid сетка из четырёх фактов о питании */
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px 32px;
+  align-content: start;
+}
+
+.fact {
+  padding-top: 16px;
+  border-top: 3px solid var(--iron);
+}
+
+.fact__label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--steel);
+}
+
+.fact__value {
+  margin-block: 6px 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.fact__text {
+  max-width: 36ch;
+  color: var(--steel);
+}
+
+.gallery {
+  border-top: 1px solid var(--line);
+}
+
+/* Grid асимметричная галерея */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.gallery__item {
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+}
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.reviews {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+/* Flexbox отзывы */
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+}
+
+/* Flexbox внутри отзыва результат, текст и автор вертикальной колонкой,
+   автор прижат к низу (margin-top: auto) */
+.review__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.review--featured .review__inner {
+  background: var(--iron);
+  border-color: var(--iron);
+  color: var(--chalk);
+}
+
+.review--featured .review__quote {
+  color: #d6dbe1;
+}
+
+.review--featured .review__author {
+  border-top-color: rgb(255 255 255 / 0.16);
+}
+
+.review__result {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.review__quote {
+  color: var(--steel);
+}
+
+.review__author {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.site-footer {
+  background: var(--iron);
+  color: var(--chalk);
+  padding-top: 56px;
+  --focus: var(--plate-15);
+}
+
+/* Grid колонки подвала */
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+
+.site-footer__about p {
+  margin-top: 16px;
+  max-width: 44ch;
+  color: var(--steel-light);
+  font-size: 0.9375rem;
+}
+
+.site-footer__title {
+  margin-bottom: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Flexbox ссылки подвала вертикальной колонкой */
+.site-footer__links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-footer a {
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.site-footer__links a:hover,
+.site-footer__bottom a:hover {
+  color: var(--plate-15);
+  text-decoration-line: underline;
+}
+
+/* Flexbox кнопки соцсетей в ряд с переносом */
+.socials {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.socials__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid rgb(255 255 255 / 0.3);
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.socials__link:hover {
+  background: var(--chalk);
+  border-color: var(--chalk);
+  color: var(--iron);
+}
+
+/* Flexbox нижняя строка подвала */
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 48px;
+  padding-block: 20px 28px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  color: var(--steel-light);
+  font-size: 0.875rem;
+}
+
+.site-footer__bottom a {
+  color: var(--chalk);
+}
+
+/* Планшет: ширина экрана от 640px до 1023px. */
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+    --section-space: 88px;
+  }
+
+  .main-nav {
+    order: 0;
+    flex-basis: auto;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+
+  .hero {
+    padding-block: 56px 72px;
+  }
+
+  .hero__photo img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero__bar-sum {
+    flex-basis: auto;
+  }
+
+  .exercise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .program-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .program-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "img   info"
+      "chart chart"
+      "week  week";
+    padding: 24px;
+  }
+
+  .program-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .review {
+    flex: 1 1 calc(50% - 10px);
+  }
+
+  .review--featured {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nutrition__slider {
+    aspect-ratio: 16 / 9;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 280px 200px 200px 240px;
+    grid-template-areas:
+      "gym       gym"
+      "plates    lifter"
+      "barbell   lifter"
+      "dumbbells dumbbells";
+  }
+
+  .gallery__item--gym       { grid-area: gym; }
+  .gallery__item--plates    { grid-area: plates; }
+  .gallery__item--barbell   { grid-area: barbell; }
+  .gallery__item--dumbbells { grid-area: dumbbells; }
+  .gallery__item--lifter    { grid-area: lifter; }
+
+  .gallery__item img {
+    aspect-ratio: auto;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__about {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Десктоп: ширина экрана от 1024px. */
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+    --section-space: 120px;
+  }
+
+  .site-header__cta {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    margin-left: auto;
+  }
+
+  .main-nav__list {
+    gap: 4px 28px;
+  }
+
+  .hero {
+    padding-block: 72px 96px;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-areas:
+      "text photo"
+      "bar  bar";
+    column-gap: 56px;
+    row-gap: 56px;
+    align-items: center;
+  }
+
+  .hero__photo img {
+    aspect-ratio: 5 / 4;
+  }
+
+  .about__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+  }
+
+  .about__photo img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .exercise-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  .program-panel {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      "img  info"
+      "img  chart"
+      "week week";
+    gap: 28px 40px;
+    padding: 32px;
+  }
+
+  .program-panel__img {
+    height: 100%;
+    min-height: 320px;
+    aspect-ratio: auto;
+  }
+
+  .program-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .week-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "name"
+      "type"
+      "list";
+    align-content: start;
+    row-gap: 6px;
+    min-height: 168px;
+    padding: 14px;
+  }
+
+  .day--rest {
+    padding-block: 14px;
+  }
+
+  .day__name {
+    font-size: 0.875rem;
+    color: var(--steel-light);
+  }
+
+  .review-list {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .review,
+  .review--featured {
+    order: 0;
+    flex: 1 1 0;
+  }
+
+  .review--featured {
+    flex-grow: 1.3;
+  }
+
+  .review--featured .review__inner {
+    min-height: 400px;
+    padding: 40px 36px;
+  }
+
+  .review:not(.review--featured) .review__inner {
+    min-height: 300px;
+  }
+
+  .review--featured .review__result {
+    font-size: 1.5rem;
+  }
+
+  .review--featured .review__quote {
+    font-size: 1.0625rem;
+  }
+
+  .nutrition__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      "photo head"
+      "photo facts";
+    column-gap: 64px;
+    row-gap: 40px;
+  }
+
+  .nutrition__slider {
+    aspect-ratio: auto;
+    min-height: 420px;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 210px);
+    grid-template-areas:
+      "gym     gym       gym       plates"
+      "gym     gym       gym       lifter"
+      "barbell dumbbells dumbbells lifter";
+    gap: 16px;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .site-footer__about {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .barbell .plate {
+    animation: load-plate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .barbell .plate:nth-child(-n + 4) {
+    --from: -80px;
+  }
+
+  .barbell .plate:nth-child(n + 8) {
+    --from: 80px;
+  }
+
+  .barbell .plate--25 { animation-delay: 0.25s; }
+  .barbell .plate--20 { animation-delay: 0.5s; }
+  .barbell .plate--15 { animation-delay: 0.75s; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slider__track {
+    animation: slide 25s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .nutrition__slider:hover .slider__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes slide {
+  0%, 16%  { transform: translateX(0); }
+  20%, 36% { transform: translateX(-100%); }
+  40%, 56% { transform: translateX(-200%); }
+  60%, 76% { transform: translateX(-300%); }
+  80%, 96% { transform: translateX(-400%); }
+  100%     { transform: translateX(-500%); }
+}
+
+@media (hover: hover) {
+  .exercise__card:hover {
+    border-color: var(--iron);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -18px rgb(29 39 51 / 0.5);
+  }
+
+  .exercise__card:hover .exercise__img {
+    transform: scale(1.04);
+  }
+
+  .program-tab:hover {
+    background: rgb(255 255 255 / 0.05);
+    border-color: rgb(255 255 255 / 0.32);
+  }
+
+  .gallery__item:hover img {
+    transform: scale(1.04);
+  }
+
+  .review__inner:hover {
+    transform: translateY(-6px);
+    border-color: var(--iron);
+    box-shadow: 0 22px 40px -26px rgb(29 39 51 / 0.55);
+  }
+}
+
+@keyframes load-plate {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 0));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
